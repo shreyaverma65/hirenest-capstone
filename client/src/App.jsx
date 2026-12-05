@@ -6,6 +6,12 @@ import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import Jobs from './pages/Jobs'
+import PostJob from './pages/PostJob'
+import JobDetail from './pages/JobDetail'
+import EmployerDashboard from './pages/EmployerDashboard'
+import Applicants from './pages/Applicants'
+import CandidateDashboard from './pages/CandidateDashboard'
 
 const Placeholder = ({ name }) => (
   <div className="max-w-6xl mx-auto p-8 text-gray-600">{name} page coming soon</div>
@@ -20,11 +26,14 @@ export default function App() {
         <main className="min-h-screen bg-gray-50">
           <Routes>
             <Route path="/" element={<Placeholder name="Home" />} />
-            <Route path="/jobs" element={<Placeholder name="Jobs" />} />
+            <Route path="/jobs" element={<Jobs />} />
+            <Route path="/jobs/:id" element={<JobDetail />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/candidate" element={<ProtectedRoute roles={['candidate']}><Placeholder name="Candidate dashboard" /></ProtectedRoute>} />
-            <Route path="/employer" element={<ProtectedRoute roles={['employer']}><Placeholder name="Employer dashboard" /></ProtectedRoute>} />
+            <Route path="/candidate" element={<ProtectedRoute roles={['candidate']}><CandidateDashboard /></ProtectedRoute>} />
+            <Route path="/employer/post" element={<ProtectedRoute roles={['employer']}><PostJob /></ProtectedRoute>} />
+            <Route path="/employer/jobs/:id" element={<ProtectedRoute roles={['employer']}><Applicants /></ProtectedRoute>} />
+            <Route path="/employer" element={<ProtectedRoute roles={['employer']}><EmployerDashboard /></ProtectedRoute>} />
             <Route path="/admin" element={<ProtectedRoute roles={['admin']}><Placeholder name="Admin dashboard" /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><Placeholder name="Profile" /></ProtectedRoute>} />
             <Route path="*" element={<Placeholder name="404 Not Found" />} />
