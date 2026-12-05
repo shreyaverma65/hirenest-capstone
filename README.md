@@ -39,4 +39,5 @@ React (Vite), Tailwind CSS, React Router, Axios, Node.js, Express, MongoDB Atlas
 User, Job, Application
 
 ## Credits and AI assistance
-AI tools were used to assist with parts of the frontend and backend code. All code was reviewed, run and tested by me.
+AI tools were used to assist with parts of the frontend code
+. All code was reviewed, run and tested by me.
